@@ -1,0 +1,176 @@
+'use client'
+import Image from "next/image";
+import React from "react";
+import { Play, Star, StarHalf, ChevronDown, CalendarIcon, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { Calendar } from "@/components/ui/calendar";
+
+export default function Hero() {
+  return (
+    <>
+      {/* Mobile/Tablet Hero */}
+      <section className="flex lg:hidden flex-col items-center pt-8 pb-16 px-4 md:px-8 max-w-5xl mx-auto w-full">
+        <div className="text-center space-y-4 mb-8">
+          <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            PREMIER <br />
+            <span className="text-[#1b6ab6] italic font-serif tracking-normal">TURE CLEANING</span> <br />
+            SOLUTION
+          </h2>
+          
+          <div className="flex items-center justify-center gap-3 mt-6">
+            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1b6ab6] text-white hover:scale-105 transition-transform shadow-lg">
+              <Play fill="currentColor" size={20} className="ml-1" />
+            </button>
+            <span className="font-semibold text-slate-700">Watch Video</span>
+          </div>
+        </div>
+
+        <div className="relative w-full max-w-2xl mb-16">
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/9]">
+            <Image src="/hero.png" alt="Cleaning Supplies" fill className="object-contain" priority />
+          </div>
+          
+          <div className="absolute -bottom-6 right-4 sm:right-12 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-4">
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1b6ab6] text-white shadow-md">
+              <Play fill="currentColor" size={20} className="ml-1" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl font-bold">4.5</span>
+                <div className="flex text-[#1b6ab6]">
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <StarHalf fill="currentColor" size={16} />
+                </div>
+              </div>
+              <p className="text-xs text-slate-500 font-medium mt-1">326k Total Review</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Booking Form Mobile */}
+        <div className="w-full max-w-md bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-8 border border-slate-100">
+          <h3 className="text-2xl font-bold text-center mb-8">GET OUR SERVICE</h3>
+          
+          <div className="space-y-4">
+            <div className="relative">
+              <select defaultValue="" className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all">
+                <option value="" disabled>Service Type</option>
+                <option value="residential">Residential Cleaning</option>
+                <option value="commercial">Commercial Cleaning</option>
+              </select>
+              <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
+            </div>
+
+            <div className="relative">
+              <div className="w-full h-14 bg-slate-50 border border-slate-200 rounded-full px-6 flex items-center justify-between text-slate-600 font-medium cursor-pointer hover:border-[#1b6ab6] transition-all">
+                <span>Select Date</span>
+                <CalendarIcon className="text-slate-400" size={20} />
+              </div>
+            </div>
+
+            <div className="relative">
+              <select defaultValue="" className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all">
+                <option value="" disabled>Time</option>
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+              </select>
+              <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
+            </div>
+
+            <Button className="w-full h-14 rounded-full bg-[#1b6ab6] hover:bg-[#155a99] text-white font-bold text-lg mt-4 transition-all shadow-md hover:shadow-lg">
+              SEE DETAILS
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Desktop Hero */}
+      <section className="hidden lg:flex flex-col lg:flex-row items-center lg:items-start pt-12 pb-8 px-4 md:px-12 max-w-[1400px] mx-auto w-full gap-8 lg:gap-16">
+        
+        {/* Left side: Image */}
+        <div className="w-full lg:w-[45%] flex justify-center lg:justify-end">
+          <div className="relative w-[300px] sm:w-[450px] lg:w-[600px] aspect-square">
+            <Image
+              src="/hero.png"
+              alt="Cleaning Supplies"
+              fill
+              className="object-contain drop-shadow-2xl"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* Right side: Content */}
+        <div className="w-full lg:w-[55%] flex flex-col items-center lg:items-start pt-8">
+          <h2 className="text-5xl md:text-6xl lg:text-[76px] font-black text-black tracking-tighter leading-[0.9] text-center lg:text-left mb-8">
+            PREMIER <span className="text-[#134b82] italic font-serif font-bold tracking-normal">CLEANING</span><br />
+            SOLUTION
+          </h2>
+          
+          {/* Booking Form Desktop style */}
+          <div className="w-full max-w-2xl bg-[#f8f9fa] rounded-xl border border-slate-200 p-5 mb-10 flex flex-col sm:flex-row gap-5 shadow-sm">
+            <div className="flex flex-col flex-1 gap-4">
+              <div>
+                <h3 className="text-[17px] font-black text-black tracking-tight mb-1">GET OUR SERVICE</h3>
+                <div className="flex text-[#ffc107]">
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
+                  <Star fill="#e2e8f0" className="text-slate-200" size={16} />
+                </div>
+              </div>
+              <Button className="w-full h-11 rounded-full bg-[#134b82] hover:bg-[#0c3663] text-white font-bold text-[15px] transition-all shadow-md">
+                SEE DETAILS
+              </Button>
+            </div>
+            
+            <div className="flex flex-col flex-1 gap-3 justify-center">
+              <div className="relative">
+                <select defaultValue="" className="w-full h-[42px] appearance-none bg-white border border-slate-200 rounded-md px-4 text-sm text-black font-medium outline-none focus:border-[#134b82] transition-all shadow-sm">
+                  <option value="" disabled>Service Type</option>
+                  <option value="residential">Residential Cleaning</option>
+                  <option value="commercial">Commercial Cleaning</option>
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" size={16} />
+              </div>
+              <div className="relative">
+                <div className="w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm">
+                  <span>Select Date</span>
+                  <CalendarIcon className="text-black" size={16} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Small Services Row */}
+          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 max-w-2xl">
+            {[
+              { title: "COMMERCIAL\nCLEANING", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=300&auto=format&fit=crop" },
+              { title: "REGULAR\nCLEANING", image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=300&auto=format&fit=crop" },
+              { title: "KITCHEN\nCLEANING", image: "https://images.unsplash.com/photo-1584820927498-cafe4c1eb168?q=80&w=300&auto=format&fit=crop" }
+            ].map((srv, i) => (
+              <div key={i} className="flex flex-col items-start group cursor-pointer">
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-2 shadow-sm border border-slate-200">
+                  <Image src={srv.image} alt="Service" fill className="object-cover group-hover:scale-105 transition-transform" />
+                </div>
+                <h4 className="font-bold text-[13px] text-[#134b82] whitespace-pre-line leading-tight">{srv.title}</h4>
+              </div>
+            ))}
+
+            <div className="flex flex-col justify-center p-4 border border-slate-200 rounded-2xl bg-white shadow-sm cursor-pointer hover:shadow-md transition-all group aspect-square">
+              <h4 className="text-3xl font-black text-[#134b82] mb-1">25+</h4>
+              <p className="font-bold text-[11px] text-[#134b82] leading-tight mb-3">SERVICES <br/> YOU CAN <br/> EXPLORE</p>
+              <ArrowRight className="text-[#134b82] group-hover:translate-x-1 transition-transform" size={18} />
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </>
+  );
+}
