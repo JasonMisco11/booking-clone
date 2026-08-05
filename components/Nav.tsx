@@ -22,7 +22,7 @@ export default function Nav() {
         CONTACT US
       </Link>
       {/* Desktop Button */}
-      <Link href="/contact" className="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-[#134b82] hover:bg-[#0c3663] transition-colors text-white font-bold text-sm rounded-full shadow-sm">
+      <Link href="/contact" className="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-[#134b82] hover:bg-[#0c3663] transition-colors text-white font-bold text-sm rounded-full shadow-sm hover:scale-95">
         CONTACT US
         <ArrowUpRight size={16} />
       </Link>

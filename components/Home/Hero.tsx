@@ -3,10 +3,62 @@ import Image from "next/image";
 import React from "react";
 import { Play, Star, StarHalf, ChevronDown, CalendarIcon, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { addDays, format } from "date-fns";
 
 export default function Hero() {
+  const [date, setDate] = React.useState<Date | undefined>(
+    new Date(new Date().getFullYear(), 1, 12)
+  );
+  const [currentMonth, setCurrentMonth] = React.useState<Date>(
+    new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+  );
+
+  const renderCalendar = () => (
+    <Card className="mx-auto w-fit max-w-[300px] border-none shadow-none bg-transparent" size="sm">
+      <CardContent className="p-0">
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelect={setDate}
+          month={currentMonth}
+          onMonthChange={setCurrentMonth}
+          fixedWeeks
+          className="p-0 [--cell-size:--spacing(9.5)]"
+        />
+      </CardContent>
+      <CardFooter className="flex flex-wrap gap-2 border-t pt-4 px-0 pb-0">
+        {[
+          { label: "Today", value: 0 },
+          { label: "Tomorrow", value: 1 },
+          { label: "In 3 days", value: 3 },
+          { label: "In a week", value: 7 },
+          { label: "In 2 weeks", value: 14 },
+        ].map((preset) => (
+          <Button
+            key={preset.value}
+            variant="outline"
+            size="sm"
+            className="flex-1 text-xs"
+            onClick={() => {
+              const newDate = addDays(new Date(), preset.value);
+              setDate(newDate);
+              setCurrentMonth(
+                new Date(newDate.getFullYear(), newDate.getMonth(), 1)
+              );
+            }}
+          >
+            {preset.label}
+          </Button>
+        ))}
+      </CardFooter>
+    </Card>
+  );
+
+  const dateValue = date ? format(date, 'MMM dd, yyyy') : "Select Date";
+
   return (
     <>
       {/* Mobile/Tablet Hero */}
@@ -65,12 +117,17 @@ export default function Hero() {
               <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
             </div>
 
-            <div className="relative">
-              <div className="w-full h-14 bg-slate-50 border border-slate-200 rounded-full px-6 flex items-center justify-between text-slate-600 font-medium cursor-pointer hover:border-[#1b6ab6] transition-all">
-                <span>Select Date</span>
-                <CalendarIcon className="text-slate-400" size={20} />
-              </div>
-            </div>
+            <Popover>
+              <PopoverTrigger asChild>
+                <div className="relative w-full h-14 bg-slate-50 border border-slate-200 rounded-full px-6 flex items-center justify-between text-slate-600 font-medium cursor-pointer hover:border-[#1b6ab6] transition-all">
+                  <span>{dateValue}</span>
+                  <CalendarIcon className="text-slate-400" size={20} />
+                </div>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="center">
+                {renderCalendar()}
+              </PopoverContent>
+            </Popover>
 
             <div className="relative">
               <select defaultValue="" className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all">
@@ -138,12 +195,18 @@ export default function Hero() {
                 </select>
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" size={16} />
               </div>
-              <div className="relative">
-                <div className="w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm">
-                  <span>Select Date</span>
-                  <CalendarIcon className="text-black" size={16} />
-                </div>
-              </div>
+
+              <Popover>
+                <PopoverTrigger asChild>
+                  <div className="relative w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm hover:border-[#134b82] focus:border-[#134b82] transition-all">
+                    <span>{dateValue}</span>
+                    <CalendarIcon className="text-black" size={16} />
+                  </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="end">
+                  {renderCalendar()}
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
 
