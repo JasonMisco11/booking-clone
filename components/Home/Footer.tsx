@@ -24,7 +24,6 @@ export default function Footer() {
           <ul className="text-sm text-slate-600 space-y-3 font-medium">
             <li><Link href="/" className="hover:text-[#1b6ab6]">Home</Link></li>
             <li><Link href="/" className="hover:text-[#1b6ab6]">About</Link></li>
-            <li><Link href="/" className="hover:text-[#1b6ab6]">Contact Us</Link></li>
           </ul>
         </div>
 

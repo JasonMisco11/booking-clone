@@ -25,7 +25,7 @@ export default function Services() {
     <section className="w-full max-w-5xl mx-auto px-4 md:px-8 py-16">
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-          TURE <span className="text-[#1b6ab6] italic font-serif tracking-normal">CLEANING</span> <br />
+          TURE <span className="text-[#1b6ab6] italic font-montserrat tracking-normal">CLEANING</span> <br />
           SERVICES
         </h2>
       </div>

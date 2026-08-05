@@ -64,13 +64,16 @@ export default function Hero() {
       {/* Mobile/Tablet Hero */}
       <section className="flex lg:hidden flex-col items-center pt-8 pb-16 px-4 md:px-8 max-w-5xl mx-auto w-full">
         <div className="text-center space-y-4 mb-8">
-          <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            PREMIER <br />
-            <span className="text-[#1b6ab6] italic font-serif tracking-normal">TURE CLEANING</span> <br />
-            SOLUTION
-          </h2>
+          <h1 className="font-montserrat text-6xl font-black uppercase">
+  PREMIER{" "}
+  <span className="italic text-[#155285]">
+    CLEANING
+  </span>
+  <br />
+  SOLUTION
+</h1>
           
-          <div className="flex items-center justify-center gap-3 mt-6">
+          <div className="flex items-center justify-center gap-3 mt-6 px-">
             <button className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1b6ab6] text-white hover:scale-105 transition-transform shadow-lg">
               <Play fill="currentColor" size={20} className="ml-1" />
             </button>
@@ -161,10 +164,14 @@ export default function Hero() {
 
         {/* Right side: Content */}
         <div className="w-full lg:w-[55%] flex flex-col items-center lg:items-start pt-8">
-          <h2 className="text-5xl md:text-6xl lg:text-[76px] font-black text-black tracking-tighter leading-[0.9] text-center lg:text-left mb-8">
-            PREMIER <span className="text-[#134b82] italic font-serif font-bold tracking-normal">CLEANING</span><br />
-            SOLUTION
-          </h2>
+          <h1 className="font-montserrat text-center text-5xl md:text-7xl font-black leading-[0.9] uppercase tracking-tight">
+  PREMIER{" "}
+  <span className="italic text-[#155285]">
+    CLEANING
+  </span>
+  <br />
+  SOLUTION
+</h1>
           
           {/* Booking Form Desktop style */}
           <div className="w-full max-w-2xl bg-[#f8f9fa] rounded-xl border border-slate-200 p-5 mb-10 flex flex-col sm:flex-row gap-5 shadow-sm">
