@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { addDays, format } from "date-fns";
-
+import { ThumbsUp } from "lucide-react";
 export default function Hero() {
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 12)
@@ -88,7 +88,7 @@ export default function Hero() {
           
           <div className="absolute -bottom-6 right-4 sm:right-12 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-4">
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1b6ab6] text-white shadow-md">
-              <Play fill="currentColor" size={20} className="ml-1" />
+              <ThumbsUp fill="currentColor"  className="ml-1" />
             </div>
             <div>
               <div className="flex items-center gap-2">

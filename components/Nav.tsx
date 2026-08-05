@@ -19,7 +19,7 @@ export default function Nav() {
       </div>
 
       {/* Mobile Button */}
-       <div className="lg:hidden px-6 py-2.5 transition-colors font-semibold ">
+       <div className="lg:hidden px-4 py-2.2  transition-colors font-semibold ">
         <Contact />
       </div> 
       {/* Desktop Button */}
