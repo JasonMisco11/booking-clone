@@ -17,7 +17,7 @@ export default function Hero() {
   );
 
   const renderCalendar = () => (
-    <Card className="mx-auto w-fit max-w-[300px] border-none shadow-none bg-transparent" size="sm">
+    <Card className="mx-auto w-fit max-w-[300px] border-none shadow-none bg-transparent">
       <CardContent className="p-0">
         <Calendar
           mode="single"
@@ -118,11 +118,9 @@ export default function Hero() {
             </div>
 
             <Popover>
-              <PopoverTrigger asChild>
-                <div className="relative w-full h-14 bg-slate-50 border border-slate-200 rounded-full px-6 flex items-center justify-between text-slate-600 font-medium cursor-pointer hover:border-[#1b6ab6] transition-all">
-                  <span>{dateValue}</span>
-                  <CalendarIcon className="text-slate-400" size={20} />
-                </div>
+              <PopoverTrigger className="relative w-full h-14 bg-slate-50 border border-slate-200 rounded-full px-6 flex items-center justify-between text-slate-600 font-medium cursor-pointer hover:border-[#1b6ab6] transition-all">
+                <span>{dateValue}</span>
+                <CalendarIcon className="text-slate-400" size={20} />
               </PopoverTrigger>
               <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="center">
                 {renderCalendar()}
@@ -197,11 +195,9 @@ export default function Hero() {
               </div>
 
               <Popover>
-                <PopoverTrigger asChild>
-                  <div className="relative w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm hover:border-[#134b82] focus:border-[#134b82] transition-all">
-                    <span>{dateValue}</span>
-                    <CalendarIcon className="text-black" size={16} />
-                  </div>
+                <PopoverTrigger className="relative w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm hover:border-[#134b82] focus:border-[#134b82] transition-all">
+                  <span>{dateValue}</span>
+                  <CalendarIcon className="text-black" size={16} />
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="end">
                   {renderCalendar()}
