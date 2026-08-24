@@ -119,6 +119,38 @@ export default function ContactModal() {
                 </a>
               </div>
             </div>
+
+            <div className="mt-8">
+              <button
+                onClick={() => {
+                  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:TCS Cleaning\nORG:TCS Cleaning\nTEL;TYPE=WORK,VOICE:+31685123936\nEMAIL;TYPE=WORK:tureservices2021@hotmail.com\nURL:https://www.tcscleaning.nl\nADR;TYPE=WORK,PREF:;;Roomtuintjes 18;Amsterdam;;1093 SN;Netherlands\nEND:VCARD`;
+                  const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+                  const url = URL.createObjectURL(blob);
+                  const link = document.createElement('a');
+                  link.href = url;
+                  link.download = "TCS_Cleaning.vcf";
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                  setTimeout(() => URL.revokeObjectURL(url), 100);
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-4 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+              >
+                <Phone className="h-4 w-4 text-blue-200" />
+                Save to Contacts
+              </button>
+              
+              {(() => {
+                if (typeof window === 'undefined') return null;
+                const userAgent = window.navigator.userAgent || window.navigator.vendor || (window as any).opera;
+                if (/iPad|iPhone|iPod/.test(userAgent) && !(window as any).MSStream) {
+                  return <p className="text-[11px] text-center text-slate-500 mt-2">After downloading, tap the file and select <b>Create New Contact</b>.</p>;
+                } else if (/android/i.test(userAgent)) {
+                  return <p className="text-[11px] text-center text-slate-500 mt-2">The file will download automatically. Open it to save.</p>;
+                }
+                return <p className="text-[11px] text-center text-slate-500 mt-2">Click to download the vCard file.</p>;
+              })()}
+            </div>
           </div>
         </div>
       )}

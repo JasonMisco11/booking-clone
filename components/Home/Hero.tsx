@@ -90,16 +90,16 @@ export default function Hero() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold">4.5</span>
+                <span className="text-2xl font-bold">4.9</span>
                 <div className="flex text-[#1b6ab6]">
                   <Star fill="currentColor" size={16} />
                   <Star fill="currentColor" size={16} />
                   <Star fill="currentColor" size={16} />
                   <Star fill="currentColor" size={16} />
-                  <StarHalf fill="currentColor" size={16} />
+                  <Star fill="currentColor" size={16} />
                 </div>
               </div>
-              <p className="text-xs text-slate-500 font-medium mt-1">326k Total Review</p>
+              <p className="text-xs text-slate-500 font-medium mt-1">2,500+ Verified Reviews</p>
             </div>
           </div>
         </div>

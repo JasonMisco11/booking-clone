@@ -2,8 +2,10 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Home/Hero";
 import Stats from "@/components/Home/Stats";
 import Services from "@/components/Home/Services";
-import Pricing from "@/components/Home/Pricing";
+import MapSection from "@/components/Home/MapSection";
 import Footer from "@/components/Home/Footer";
+import SaveContact from "@/components/ui/SaveContact";
+import { Phone } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -13,9 +15,17 @@ export default function HomePage() {
         <Hero />
         <Stats />
         <Services />
-        <Pricing />
+        <MapSection />
       </main>
       <Footer />
+      
+      {/* Eye-catching Floating Save Contact CTA */}
+      <div className="fixed bottom-6 right-6 z-[100] 
+      ">
+        
+        <SaveContact />
+        
+      </div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function Nav() {
       <div className="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-slate-700">
         <Link href="/" className="text-[#134b82]">Home</Link>
         <Link href="#services" className="hover:text-[#134b82] transition-colors">Services</Link>
-        <Link href="#pricing" className="hover:text-[#134b82] transition-colors">Pricing</Link>
+        <Link href="#location" className="hover:text-[#134b82] transition-colors">Location</Link>
       </div>
 
       {/* Mobile Button */}
