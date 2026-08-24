@@ -1,23 +1,23 @@
-import Image from "next/image";
-import { Play } from "lucide-react";
+
+import {  } from "lucide-react";
 
 export default function Services() {
   const services = [
     {
       title: "COMMERCIAL CLEANING",
-      image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=600&auto=format&fit=crop",
+      video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565846/13638546_2160_3840_30fps_nfld6l.mp4",
     },
     {
       title: "REGULAR CLEANING",
-      image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=600&auto=format&fit=crop",
+      video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565833/4440686-hd_1080_1920_25fps_ojf8cv.mp4",
     },
     {
       title: "KITCHEN CLEANING",
-      image: "https://images.unsplash.com/photo-1584820927498-cafe4c1eb168?q=80&w=600&auto=format&fit=crop",
+      video: "",
     },
     {
       title: "OFFICE CLEANING",
-      image: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=600&auto=format&fit=crop",
+      video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565853/6197564-uhd_3840_2160_25fps_ifw2qo.mp4",
     }
   ];
 
@@ -34,16 +34,16 @@ export default function Services() {
         {services.map((service, index) => (
           <div key={index} className="flex flex-col items-center group cursor-pointer">
             <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden mb-6 shadow-md transition-transform group-hover:scale-[1.02]">
-              <Image 
-                src={service.image} 
-                alt={service.title} 
-                fill 
-                className="object-cover" 
+              <video 
+                src={service.video} 
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="object-cover w-full h-full" 
               />
               <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[#1b6ab6] rounded-full flex items-center justify-center text-white shadow-lg backdrop-blur-sm bg-opacity-90 transition-transform group-hover:scale-110">
-                <Play fill="currentColor" size={24} className="ml-1" />
-              </div>
+              
             </div>
             <h3 className="font-bold text-lg text-slate-800">{service.title}</h3>
           </div>

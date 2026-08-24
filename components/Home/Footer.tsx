@@ -38,7 +38,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 font-medium pt-8 border-t border-slate-200">
-        <p>© 2024 Ture Cleaning Services</p>
+        <p>© 2026 Ture Cleaning Services</p>
         <p>Advanced</p>
       </div>
     </footer>

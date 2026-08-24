@@ -61,10 +61,7 @@ export default function Pricing() {
                 <span className="font-bold text-slate-700 tracking-wide text-sm">{plan.title}</span>
               </div>
               
-              <div className="flex items-baseline gap-1 mb-8">
-                <span className="text-5xl font-extrabold">{plan.price}</span>
-                <span className="text-slate-500 font-medium">/ monthly</span>
-              </div>
+              
 
               <ul className="w-full space-y-4 mb-8">
                 {plan.features.map((feature, i) => (

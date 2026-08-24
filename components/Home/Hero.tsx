@@ -1,7 +1,7 @@
 'use client'
 import Image from "next/image";
 import React from "react";
-import { Play, Star, StarHalf, ChevronDown, CalendarIcon, ArrowRight } from "lucide-react";
+import { Star, StarHalf, ChevronDown, CalendarIcon, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -74,10 +74,8 @@ export default function Hero() {
 </h1>
           
           <div className="flex items-center justify-center gap-3 mt-6 px-">
-            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1b6ab6] text-white hover:scale-105 transition-transform shadow-lg">
-              <Play fill="currentColor" size={20} className="ml-1" />
-            </button>
-            <span className="font-semibold text-slate-700">Watch Video</span>
+            
+            <span className="font-semibold text-slate-700">Book Now</span>
           </div>
         </div>
 
@@ -183,7 +181,7 @@ export default function Hero() {
                   <Star fill="currentColor" size={16} />
                   <Star fill="currentColor" size={16} />
                   <Star fill="currentColor" size={16} />
-                  <Star fill="#e2e8f0" className="text-slate-200" size={16} />
+                  <Star fill="currentColor"  size={16} />
                 </div>
               </div>
               <Button className="w-full h-11 rounded-full bg-[#134b82] hover:bg-[#0c3663] text-white font-bold text-[15px] transition-all shadow-md">
@@ -216,13 +214,20 @@ export default function Hero() {
           {/* Small Services Row */}
           <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 max-w-2xl">
             {[
-              { title: "COMMERCIAL\nCLEANING", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=300&auto=format&fit=crop" },
-              { title: "REGULAR\nCLEANING", image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=300&auto=format&fit=crop" },
-              { title: "KITCHEN\nCLEANING", image: "https://images.unsplash.com/photo-1584820927498-cafe4c1eb168?q=80&w=300&auto=format&fit=crop" }
+              { title: "COMMERCIAL\nCLEANING", video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565833/4440686-hd_1080_1920_25fps_ojf8cv.mp4" },
+              { title: "REGULAR\nCLEANING", video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565845/6196272-uhd_2160_3840_25fps_wnrjcj.mp4" },
+              { title: "KITCHEN\nCLEANING", video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565848/6196259-uhd_2160_3840_25fps_l9etqi.mp4" }
             ].map((srv, i) => (
               <div key={i} className="flex flex-col items-start group cursor-pointer">
                 <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-2 shadow-sm border border-slate-200">
-                  <Image src={srv.image} alt="Service" fill className="object-cover group-hover:scale-105 transition-transform" />
+                  <video 
+                    src={srv.video} 
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="object-cover w-full h-full group-hover:scale-105 transition-transform" 
+                  />
                 </div>
                 <h4 className="font-bold text-[13px] text-[#134b82] whitespace-pre-line leading-tight">{srv.title}</h4>
               </div>
