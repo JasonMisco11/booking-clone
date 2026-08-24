@@ -5,7 +5,7 @@ export default function Pricing() {
   const plans = [
     {
       title: "RESIDENTIAL",
-      price: "$49",
+      
       icon: Home,
       features: [
         "Monthly Cleaning",
@@ -16,7 +16,7 @@ export default function Pricing() {
     },
     {
       title: "APARTMENT",
-      price: "$69",
+      
       icon: Building2,
       features: [
         "Monthly Cleaning",
@@ -27,7 +27,7 @@ export default function Pricing() {
     },
     {
       title: "COMMERCIAL",
-      price: "$79",
+      
       icon: Building,
       features: [
         "Monthly Cleaning",
