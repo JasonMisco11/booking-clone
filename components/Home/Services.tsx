@@ -13,7 +13,7 @@ export default function Services() {
     },
     {
       title: "KITCHEN CLEANING",
-      video: "",
+      video: "https://res.cloudinary.com/dm2jtckdc/video/upload/v1787565858/6195518-uhd_2160_3840_25fps_tai3ie.mp4",
     },
     {
       title: "OFFICE CLEANING",
@@ -35,7 +35,7 @@ export default function Services() {
           <div key={index} className="flex flex-col items-center group cursor-pointer">
             <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden mb-6 shadow-md transition-transform group-hover:scale-[1.02]">
               <video 
-                src={service.video} 
+                src={service.video || undefined} 
                 autoPlay
                 muted
                 loop
