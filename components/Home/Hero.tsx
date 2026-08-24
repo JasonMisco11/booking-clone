@@ -59,6 +59,20 @@ export default function Hero() {
 
   const dateValue = date ? format(date, 'MMM dd, yyyy') : "Select Date";
 
+  const [serviceType, setServiceType] = React.useState("");
+  const [time, setTime] = React.useState("");
+
+  const handleBookNow = () => {
+    if (!serviceType || !date || !time) {
+      alert("Please select a service type, date, and time to continue.");
+      return;
+    }
+    const dateStr = format(date, 'MMM dd, yyyy');
+    const text = `Hi, I would like to book a ${serviceType} service on ${dateStr} at ${time}. Please let me know your availability.`;
+    const whatsappUrl = `https://wa.me/31685123936?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   return (
     <>
       {/* Mobile/Tablet Hero */}
@@ -110,10 +124,14 @@ export default function Hero() {
           
           <div className="space-y-4">
             <div className="relative">
-              <select defaultValue="" className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all">
+              <select 
+                value={serviceType} 
+                onChange={(e) => setServiceType(e.target.value)}
+                className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all"
+              >
                 <option value="" disabled>Service Type</option>
-                <option value="residential">Residential Cleaning</option>
-                <option value="commercial">Commercial Cleaning</option>
+                <option value="Residential Cleaning">Residential Cleaning</option>
+                <option value="Commercial Cleaning">Commercial Cleaning</option>
               </select>
               <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
             </div>
@@ -129,16 +147,21 @@ export default function Hero() {
             </Popover>
 
             <div className="relative">
-              <select defaultValue="" className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all">
+              <select 
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                className="w-full h-14 appearance-none bg-slate-50 border border-slate-200 rounded-full px-6 text-slate-600 font-medium outline-none focus:border-[#1b6ab6] focus:ring-1 focus:ring-[#1b6ab6] transition-all"
+              >
                 <option value="" disabled>Time</option>
-                <option value="morning">Morning</option>
-                <option value="afternoon">Afternoon</option>
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
               </select>
               <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
             </div>
 
-            <Button className="w-full h-14 rounded-full bg-[#1b6ab6] hover:bg-[#155a99] text-white font-bold text-lg mt-4 transition-all shadow-md hover:shadow-lg">
-              SEE DETAILS
+            <Button onClick={handleBookNow} className="w-full h-14 rounded-full bg-[#1b6ab6] hover:bg-[#155a99] text-white font-bold text-lg mt-4 transition-all shadow-md hover:shadow-lg">
+              BOOK NOW
             </Button>
           </div>
         </div>
@@ -184,30 +207,52 @@ export default function Hero() {
                   <Star fill="currentColor"  size={16} />
                 </div>
               </div>
-              <Button className="w-full h-11 rounded-full bg-[#134b82] hover:bg-[#0c3663] text-white font-bold text-[15px] transition-all shadow-md">
-                SEE DETAILS
+              <Button onClick={handleBookNow} className="w-full h-11 rounded-full bg-[#134b82] hover:bg-[#0c3663] text-white font-bold text-[15px] transition-all shadow-md">
+                BOOK NOW
               </Button>
             </div>
             
             <div className="flex flex-col flex-1 gap-3 justify-center">
               <div className="relative">
-                <select defaultValue="" className="w-full h-[42px] appearance-none bg-white border border-slate-200 rounded-md px-4 text-sm text-black font-medium outline-none focus:border-[#134b82] transition-all shadow-sm">
+                <select 
+                  value={serviceType}
+                  onChange={(e) => setServiceType(e.target.value)}
+                  className="w-full h-[42px] appearance-none bg-white border border-slate-200 rounded-md px-4 text-sm text-black font-medium outline-none focus:border-[#134b82] transition-all shadow-sm"
+                >
                   <option value="" disabled>Service Type</option>
-                  <option value="residential">Residential Cleaning</option>
-                  <option value="commercial">Commercial Cleaning</option>
+                  <option value="Residential Cleaning">Residential Cleaning</option>
+                  <option value="Commercial Cleaning">Commercial Cleaning</option>
                 </select>
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" size={16} />
               </div>
 
-              <Popover>
-                <PopoverTrigger className="relative w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-sm text-black font-medium cursor-pointer shadow-sm hover:border-[#134b82] focus:border-[#134b82] transition-all">
-                  <span>{dateValue}</span>
-                  <CalendarIcon className="text-black" size={16} />
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="end">
-                  {renderCalendar()}
-                </PopoverContent>
-              </Popover>
+              <div className="flex gap-3">
+                <div className="relative flex-1">
+                  <Popover>
+                    <PopoverTrigger className="relative w-full h-[42px] bg-white border border-slate-200 rounded-md px-4 flex items-center justify-between text-[13px] text-black font-medium cursor-pointer shadow-sm hover:border-[#134b82] focus:border-[#134b82] transition-all">
+                      <span className="truncate mr-2">{dateValue}</span>
+                      <CalendarIcon className="text-black shrink-0" size={16} />
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-4 bg-white rounded-xl shadow-lg border border-slate-100" align="end">
+                      {renderCalendar()}
+                    </PopoverContent>
+                  </Popover>
+                </div>
+
+                <div className="relative flex-1">
+                  <select 
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="w-full h-[42px] appearance-none bg-white border border-slate-200 rounded-md px-4 text-[13px] text-black font-medium outline-none focus:border-[#134b82] transition-all shadow-sm"
+                  >
+                    <option value="" disabled>Time</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" size={16} />
+                </div>
+              </div>
             </div>
           </div>
 
